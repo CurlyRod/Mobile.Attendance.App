@@ -1,0 +1,64 @@
+﻿@page "/teacher/subject"
+
+<div class="wrapper-container mt-2">  
+    @if (IsLoading)
+    {
+        <Loader/>
+    }
+    else
+    {
+        <div class="main-container"> 
+            <div class="d-flex"> 
+                 <div>
+                    <img src="./images/book-stack.png" style="height:30px;" alt="logo" />
+                </div>
+                <div>
+                    <p class="mb-3 ml-2" style="font-weight:600; font-size:1.2rem;"> Class Subject</p>        
+                </div>
+            </div>
+            <div class="input-group mb-2">
+                <input type="text" class="form-control">
+                <span class="input-group-text">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                    </svg>
+                   
+                </span>
+            </div>
+            <div class="subject-container" style=" height:75vh; overflow-y:auto; overflow-x:hidden;"> 
+                @if ( SubjectDetails.Count > 0)
+                {
+                    foreach (var item in SubjectDetails)
+                    {
+                        <div class="card mb-2">    
+                            <div class="card-header d-flex justify-content-between">
+                               <div class="fw-bold"> @item.subject_name </div>
+                                <div><p class="description m-0">@item.subject_desc</p></div>
+                            </div>
+                            <div class="card-body"> 
+                                <div class="row d-flex">
+                                    <div class="col col-auto align-content-center">
+                                        <img src="./images/books.png" style="height:35px;" alt="logo" />
+                                    </div>
+                                        <div class="col">
+                                            <div>Code: @item.subject_code</div>
+                                            <div>Time: @item.subject_time</div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div> 
+        <BottomNavbar/>
+    }
+</div>
+
+
+@code
+{
+    
+}
+
+

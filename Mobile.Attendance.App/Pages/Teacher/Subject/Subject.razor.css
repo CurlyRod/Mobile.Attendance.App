@@ -1,0 +1,17 @@
+﻿.subject-container .card .card-body .row .col {
+    font-size: 10px;
+}
+
+.subject-container .card .card-header {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.subject-container .card .card-header p {
+     font-size: 9px;
+     font-style: italic;
+    }
+
+.subject-container .card svg.bi.bi-journal-text {
+    fill: #5d63ef;
+}
